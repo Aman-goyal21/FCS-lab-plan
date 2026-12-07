@@ -1,0 +1,35 @@
+EXPERIMENT 7: Version control with Git: repository creation, staging, committing and viewing commit history
+============================================================================================================
+
+Objective:
+To introduce students to the principles of Distributed Version Control Systems (DVCS) using Git. This module provides hands-on experience in initializing repositories, managing file lifecycles across the working directory, staging area, and local repository, and inspecting historical project snapshots.
+
+Learning Outcomes:
+By the end of this lab, students will be able to:
+- Distinguish between local, staged, and committed file states within the Git workflow.
+- Install and configure Git on Linux, macOS, or Windows environments.
+- Initialize a new Git repository (git init) and verify repository tracking status (git status).
+- Stage and commit project changes using git add and git commit with meaningful commit messages.
+- Inspect repository history using git log with various formatting flags (--oneline, --stat, --graph).
+
+Procedure & Reference:
+1. Installing Git:
+   - Ubuntu/Debian: sudo apt update && sudo apt install git -y
+   - Fedora/RHEL:   sudo dnf install git -y
+   - macOS:         brew install git
+
+2. Initial One-Time Configuration:
+   git config --global user.name "Your Name"
+   git config --global user.email "your.email@example.com"
+   git config --global init.defaultBranch main
+   git config --list
+
+3. Hands-On Workflow:
+   - git init                     : Initializes a new empty Git repository (.git folder).
+   - git status                   : Displays working directory and staging area status.
+   - git add <file> / git add .   : Stages specified file(s) or all changes for commit.
+   - git commit -m "message"      : Permanently saves staged changes into repository history.
+   - git diff                     : Shows line-by-line differences between working copy and last commit.
+   - git log                      : Displays full commit history (Hash, Author, Date, Message).
+   - git log --oneline            : Condensed one-line summary per commit.
+   - git log --stat               : History with file change statistics per commit.

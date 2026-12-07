@@ -1,0 +1,28 @@
+EXPERIMENT 9: GitHub repository: creating and synchronizing local and remote repositories using Git commands
+============================================================================================================
+
+Objective:
+To equip students with core competencies in remote version control management using Git and GitHub. This module establishes practical fluency in linking local repositories to remote cloud hosts, publishing code snapshots, cloning existing repositories, and synchronizing changes across distributed development environments.
+
+Learning Outcomes:
+By the end of this lab, students will be able to:
+- Create and configure a remote repository on GitHub using the web interface.
+- Link a local Git repository to a remote tracking server using git remote add.
+- Publish local commits to a remote branch using git push and set upstream tracking with -u.
+- Clone a remote repository to create a local working copy using git clone.
+- Synchronize local branches with remote updates using git fetch and git pull.
+- Inspect and manage remote connections using git remote -v.
+
+Prerequisites:
+1. Git installed on local machine.
+2. GitHub Account (github.com).
+3. SSH Key or Personal Access Token (PAT) configured for authentication.
+
+Command Reference:
+- git remote add <name> <url> : Binds a remote URL to a local alias (usually origin).
+- git remote -v               : Lists all configured remote aliases and fetch/push URLs.
+- git branch -M main          : Renames current branch to 'main'.
+- git push -u origin main     : Uploads local branch commits and sets upstream tracking.
+- git clone <url> [dir]       : Downloads a complete remote repository and sets up origin tracking.
+- git fetch <remote>          : Downloads updates from remote without merging into working files.
+- git pull origin main        : Fetches remote changes and merges them into current branch.

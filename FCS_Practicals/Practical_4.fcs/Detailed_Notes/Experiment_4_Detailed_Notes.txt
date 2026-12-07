@@ -1,0 +1,60 @@
+EXPERIMENT 4: Execute the basic and user status commands: su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot, clear and their options
+=================================================================================================================================================================================
+
+Objective:
+To introduce students to Linux system administration, user session management, privilege escalation, system health monitoring, and terminal control commands, developing fundamental skills for auditing user activity and inspecting system resources.
+
+Learning Outcomes:
+By the end of this lab, students will be able to:
+- Verify active user contexts, effective user IDs, group memberships, and terminal sessions using whoami, id, who, and tty.
+- Elevate and switch user privileges securely using su and sudo.
+- Monitor system status, kernel specifications, resource utilization, uptime, and system clock details using uname, uptime, free, hostname, date, and cal.
+- Retrieve built-in documentation and command execution history using man, help, and history.
+- Manage terminal displays and execute controlled system restarts using clear and reboot.
+
+Procedure & Command Breakdown:
+i) User Identity & Session Management:
+- whoami : Displays the effective username of the current user session.
+- id [OPTIONS] [USERNAME] : Prints UID, GID, and supplementary groups (-u, -g, -G, -n). Example: id -un
+- who [OPTIONS] : Shows logged-on users (-H heading, -b last boot time, -a all details).
+- tty [OPTIONS] : Prints the file name of the terminal connected to standard input (-s silent).
+
+ii) Privilege Escalation Commands:
+- su [OPTIONS] [USER] : Switches current shell session to another user (- or -l for login shell, -c for single command).
+- sudo [OPTIONS] COMMAND : Executes a command with superuser/root privileges (-u <user>, -i root shell, -l list privileges, -v validate, -k reset timestamp).
+
+iii) System Telemetry & Environment Commands:
+- uname [OPTIONS] : Prints system and kernel info (-a all, -s kernel name, -r kernel release, -m architecture).
+- uptime [OPTIONS] : Shows system running time, logged users, and load averages (-p pretty, -s since).
+- free [OPTIONS] : Displays physical RAM and swap usage (-h human-readable, -m MB, -g GB, -s <sec> refresh).
+- hostname [OPTIONS] : Displays or sets system network name (-i IP address, -I all addresses, -f FQDN).
+- date [OPTIONS] [+FORMAT] : Displays or sets system date/time (-u UTC, +"%Y-%m-%d %H:%M:%S", -s "<string>").
+- cal [OPTIONS] [[MONTH] YEAR] : Displays terminal calendar (-3 prev/curr/next month, -y full year, -j Julian dates).
+
+iv) Help & Navigation Aids:
+- man [SECTION] COMMAND : Views reference manuals (-k keyword search, -f single-line summary).
+- help [OPTIONS] [BUILTIN_COMMAND] : Displays help for Bash built-ins (-d short description, -m pseudo-manpage).
+- history [OPTIONS] [N] : Prints or manipulates shell command history (N last lines, -c clear, -d <offset> delete).
+
+v) Terminal Control & Power Management:
+- clear [-x] : Clears terminal screen display (-x preserves scrollback buffer).
+- reboot [OPTIONS] : Restarts operating system (-f force, -p poweroff).
+
+Sample Output (Ubuntu 24.04):
+$ whoami
+root
+$ id
+uid=0(root) gid=0(root) groups=0(root)
+$ uname -a
+Linux vm 6.18.44-fc-v880 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux
+$ uptime
+06:44:06 up 2 min, 0 user, load average: 0.16, 0.03, 0.01
+$ free -h
+              total        used        free      shared  buff/cache   available
+Mem:          3.9Gi       266Mi       3.6Gi        12Mi       277Mi       3.6Gi
+Swap:            0B          0B          0B
+$ hostname
+vm
+$ date
+Fri Nov 27 06:44:06 UTC 2026
+$ cal

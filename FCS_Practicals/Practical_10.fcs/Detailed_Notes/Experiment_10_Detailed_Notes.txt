@@ -1,0 +1,42 @@
+EXPERIMENT 10: Cloud computing service models: IaaS, PaaS and SaaS
+==================================================================
+
+Aim:
+To understand the basic concepts of cloud computing service models—IaaS, PaaS, and SaaS—and perform a simple cloud-based practical activity.
+
+Service Models Overview:
+1. IaaS - Infrastructure as a Service:
+   - Provides basic computing infrastructure such as virtual machines, storage, networks, and operating systems through the Internet.
+   - Simple meaning: Rent a computer/server from the cloud.
+   - Examples: Google Compute Engine, Amazon EC2.
+
+2. PaaS - Platform as a Service:
+   - Provides a ready-to-use platform for developing and deploying applications. The cloud provider manages servers, OS, and underlying infrastructure.
+   - Simple meaning: Develop and run your application without managing the server.
+   - Examples: Google App Engine, Microsoft Azure App Service.
+
+3. SaaS - Software as a Service:
+   - Provides complete software applications through the Internet. Users directly use the software without installing or managing underlying infrastructure.
+   - Simple meaning: Use software online.
+   - Examples: Gmail, Google Docs, Microsoft 365.
+
+Practical Implementation:
+Part A - IaaS (Google Compute Engine):
+1. Open Google Cloud Console -> Compute Engine -> VM Instances -> Create Instance.
+2. Set VM Name: cloud-lab, OS: Ubuntu Linux, small/basic machine configuration -> Create.
+3. Click SSH to open a browser Linux terminal and run:
+   pwd
+   ls
+   mkdir cloudlab
+   cd cloudlab
+   echo "Hello Cloud" > test.txt
+   cat test.txt
+
+Part B - PaaS (Google App Engine):
+- Open Google App Engine to deploy applications without managing physical servers or OS updates.
+
+Part C - SaaS (Google Docs):
+- Open Google Docs, create a document, type text, save, and share online without managing servers or OS.
+
+Result:
+The IaaS, PaaS, and SaaS cloud service models were studied successfully. IaaS was practically demonstrated by creating a cloud-based virtual machine, while PaaS and SaaS were understood through cloud application platforms and online software services.

@@ -1,0 +1,50 @@
+EXPERIMENT 1(c): Time stamping, Automating the execution using makefile
+=========================================================================
+
+Objective:
+Understand file timestamps (Access, Modify, Change, Birth) in Linux using 'stat' and 'touch', and automate multi-file C program compilation and incremental builds using 'make' and a 'makefile'.
+
+Procedure:
+Part 1: File Time Stamping (stat & touch)
+- Create a file:
+    touch File2.txt
+- Inspect timestamps (Access, Modify, Change, Birth):
+    stat File2.txt
+- View specific timestamp listings with ls:
+    ls -lu File2.txt   # Access time (atime)
+    ls -l File2.txt    # Modification time (mtime)
+    ls -lc File2.txt   # Status change time (ctime)
+- Manually alter access (-a) and modification (-m) timestamps using touch -t [[CC]YY]MMDDhhmm[.ss]:
+    touch -at 200001181025.16 g4.txt
+    touch -mt 200001181025.16 g4.txt
+    touch -m -t 202210181920.10 File2.txt
+
+Part 2: Automating Execution using Makefile
+Create five source/header files for a modular calculator program:
+1. calc.h   - Function prototypes for add(), sub(), and mul()
+2. main.c   - Driver program calling add(), sub(), and mul()
+3. add.c    - Definition of add(int a, int b)
+4. sub.c    - Definition of sub(int a, int b)
+5. mul.c    - Definition of mul(int a, int b)
+6. makefile - Build rules to compile object files (.o), link into 'test.exe', perform incremental builds when a single source file is touched, and clean build artifacts ('make clean').
+
+Sample Output:
+$ make
+gcc -Wall -c main.c
+gcc -Wall -c add.c
+gcc -Wall -c sub.c
+gcc -Wall -c mul.c
+gcc -o test.exe main.o add.o sub.o mul.o
+
+$ ./test.exe
+Welcome to main
+sum is 7
+sub is 1
+mul is 6
+
+$ touch mul.c && make
+gcc -Wall -c mul.c
+gcc -o test.exe main.o add.o sub.o mul.o
+
+$ make clean
+rm -f *.o test.exe

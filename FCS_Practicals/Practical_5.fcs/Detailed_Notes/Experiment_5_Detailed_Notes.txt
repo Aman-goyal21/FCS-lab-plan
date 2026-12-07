@@ -1,0 +1,51 @@
+EXPERIMENT 5: Write programs to create and manage processes using system calls such as fork(), exec(), and wait(). Study parent-child relationships and process lifecycle behaviour in Linux.
+===========================================================================================================================================================================================
+
+Objective:
+To provide students with hands-on experience in POSIX process management within a Linux environment using core system calls—fork(), exec(), and wait(). This module covers process creation, memory space duplication, executable image replacement, parent-child synchronization, and lifecycle states.
+
+Learning Outcomes:
+By the end of this lab, students will be able to:
+- Create child processes using fork() and handle PID return values to branch execution paths between parent and child.
+- Replace a process memory image with a new executable using the exec() family of system calls.
+- Synchronize parent and child processes using wait() / waitpid() to prevent resource leaks and extract child exit status codes.
+- Analyze Linux process lifecycle states, process IDs (PID, PPID), and parent-child hierarchy using system monitoring tools (ps, pstree).
+
+Procedure:
+1. Basic Process Creation with fork() (fork_demo.c):
+   - fork() creates a duplicate child process.
+   - Returns < 0 on failure, 0 in the child process, and the child's PID (> 0) in the parent process.
+   - Compile & Run:
+     gcc -Wall fork_demo.c -o fork_demo
+     ./fork_demo
+
+2. Replacing Process Image with exec() (exec_demo.c):
+   - execlp() overwrites the child's memory address space with a new binary (e.g., /bin/ls -l).
+   - Code after execlp() executes only if execlp() fails.
+   - Compile & Run:
+     gcc -Wall exec_demo.c -o exec_demo
+     ./exec_demo
+
+3. Parent-Child Synchronization with wait() (wait_demo.c):
+   - Parent blocks via wait(&status) until the child terminates.
+   - Macros WIFEXITED(status) and WEXITSTATUS(status) extract the child's exit code.
+   - Compile & Run:
+     gcc -Wall wait_demo.c -o wait_demo
+     ./wait_demo
+
+Sample Output:
+$ ./fork_demo
+[PARENT] PID: 801 | Spawned Child PID: 802
+[CHILD] PID: 802 | Parent PID (PPID): 801
+
+$ ./exec_demo
+[PARENT] Child spawned. Parent continuing execution...
+[CHILD] Replacing process image with 'ls -l'...
+total 88
+-rw-r--r-- 1 root root 0 Oct 18 2022 File2.txt ...
+
+$ ./wait_demo
+[PARENT] Waiting for child (PID: 820) to complete...
+[CHILD] Working... sleeping for 2 seconds.
+[CHILD] Exiting with status code 42.
+[PARENT] Child PID 820 finished normally with exit code: 42

@@ -1,0 +1,28 @@
+EXPERIMENT 13: System performance monitoring using top, htop, vmstat, iostat and free (CPU, memory, disk and processes)
+======================================================================================================================
+
+Aim:
+To analyze computer system performance by monitoring CPU utilization, memory usage, disk activity, and running processes using Linux system monitoring commands such as top, htop, vmstat, iostat, and free.
+
+Requirements:
+- Computer/Laptop or Ubuntu Virtual Machine
+- Ubuntu/Linux operating system
+- Terminal
+
+Theory & Command Overview:
+- top    : Displays running processes and real-time CPU/memory usage (press 'q' to exit).
+- htop   : Interactive color-coded process and system resource viewer (install via 'sudo apt install htop', press 'F10' or 'q' to exit).
+- vmstat : Displays virtual memory, processes, swap, disk I/O, system interrupts, and CPU activity (e.g., 'vmstat 2' for 2-second intervals).
+- iostat : Displays CPU utilization and disk input/output read/write statistics (install via 'sudo apt install sysstat', e.g., 'iostat 2').
+- free   : Displays physical RAM and swap memory usage ('free -h' for human-readable units).
+
+Procedure:
+Step 1: Open Terminal in Ubuntu.
+Step 2: Run 'top' (or non-interactive snapshot 'top -bn1 | head -15') to inspect PIDs, %CPU, and %MEM.
+Step 3: Install and run 'htop' for interactive resource monitoring.
+Step 4: Run 'vmstat' and 'vmstat 2' (press Ctrl+C to stop) to monitor memory, swap, and CPU states.
+Step 5: Install 'sysstat' and run 'iostat' and 'iostat 2' to inspect disk read/write throughput (tps, kB_read/s, kB_wrtn/s).
+Step 6: Run 'free -h' to inspect total, used, free, shared, buff/cache, available RAM, and swap.
+
+Result:
+The performance of the Linux computer system was successfully analyzed by monitoring CPU utilization, memory usage, disk activity, and running processes using top, htop, vmstat, iostat, and free commands.

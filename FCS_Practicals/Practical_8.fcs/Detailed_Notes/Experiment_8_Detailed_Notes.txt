@@ -1,0 +1,33 @@
+EXPERIMENT 8: Basic Linux command-line operations: file management, directory navigation, file viewing and command help
+======================================================================================================================
+
+Objective:
+To introduce students to the Linux Command-Line Interface (CLI), establishing foundational skills for navigating the filesystem hierarchy, performing file and directory management, inspecting textual data, and utilizing built-in documentation to independently discover command parameters.
+
+Learning Outcomes:
+By the end of this lab, students will be able to:
+- Navigate the Linux directory tree using absolute and relative pathnames with pwd, cd, and ls.
+- Perform standard file and directory management tasks, including creation (touch, mkdir), copying (cp), moving/renaming (mv), and removal (rm, rmdir).
+- Inspect and analyze text file contents using whole-file output (cat), paginated viewing (less), and head/tail viewing (head, tail).
+- Retrieve command documentation and syntax assistance directly from the terminal using man, whatis, info, and --help flags.
+
+Command Quick-Reference Summary:
+- Navigation:
+  * pwd       : Print working directory
+  * ls        : List directory contents (-l long, -a hidden, -h human-readable, -R recursive)
+  * cd        : Change directory (~ home, .. parent, - previous)
+- Management:
+  * mkdir     : Make directory (-p parents, -v verbose)
+  * touch     : Create empty file / update timestamp
+  * cp        : Copy files/directories (-r recursive, -i interactive)
+  * mv        : Move or rename files/directories (-i interactive, -v verbose)
+  * rm        : Remove files or directories (-r recursive, -f force, -i interactive)
+  * rmdir     : Remove empty directories
+- Viewing:
+  * cat       : Display entire file (-n number all lines)
+  * less      : Interactive paginated viewer (-N line numbers, / search, q quit)
+  * head/tail : View top or bottom lines (-n <count>)
+- Help System:
+  * man       : Comprehensive manual page (man 1 ls, man -k "directory")
+  * whatis    : One-line summary lookup
+  * --help    : Inline flag for quick command options

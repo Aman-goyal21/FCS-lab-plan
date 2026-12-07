@@ -1,0 +1,32 @@
+EXPERIMENT 6: Implement Linux memory management commands: Overview, free, vmstat, Memory Allocation System Calls (malloc, sbrk). Analyse how memory is allocated and utilized by running processes.
+===================================================================================================================================================================================================
+
+Objective:
+To provide students with an in-depth understanding of Linux virtual memory management architecture, system-wide memory telemetry commands (free, vmstat), user-space memory management (malloc), and low-level kernel system calls (brk, sbrk, mmap). Students will learn how Linux allocates, tracks, and isolates virtual address spaces across executing processes.
+
+Learning Outcomes:
+By the end of this lab, students will be able to:
+- Interpret system-wide memory metrics (total, available, used, buffers, page cache, swap) using free and vmstat.
+- Differentiate between Virtual Memory Size (VIRT), Resident Set Size (RSS), and Shared Memory (SHR) in process execution environments.
+- Explain how malloc() uses brk()/sbrk() for small heap allocations and mmap() for large anonymous memory mappings.
+- Inspect process address space maps using /proc/[pid]/maps and pmap.
+
+Theory & Commands:
+1. Virtual Memory Concepts:
+- Pages and Page Tables: Virtual memory is divided into fixed-size chunks called pages (typically 4 KB). MMU translates virtual addresses to physical RAM frames using page tables.
+- Lazy Allocation (Demand Paging): Allocating virtual memory does not immediately reserve physical RAM; physical frames are assigned on read/write (minor page faults).
+- Page Cache & Buffers: Unused RAM caches disk blocks to accelerate file I/O and is reclaimed immediately when applications need RAM.
+
+2. free Command:
+- free -h : Human-readable units (M, G)
+- free -m : Megabytes
+- free -s <sec> : Refresh continuously every <sec> seconds
+- free -t : Display total line for RAM + Swap
+
+3. vmstat Command:
+- vmstat [INTERVAL] [COUNT] (e.g., vmstat 1 5)
+- Columns: Procs (r, b), Memory (swpd, free, buff, cache), Swap (si, so), IO (bi, bo), System (in, cs), CPU (us, sy, id, wa).
+
+4. Memory Allocation System Calls:
+- brk() / sbrk(): Moves the program break (heap end address); used by glibc malloc() for small allocations (< 128 KB).
+- mmap(): Maps anonymous pages outside the heap; used by malloc() for large allocations (>= 128 KB) and returned immediately via munmap() on free().
